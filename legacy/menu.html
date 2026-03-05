@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Menu - Canteen</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav style="background:#000;padding:20px 60px;display:flex;justify-content:space-between;">
+  <h2 style="color:#fff;">🍔 MENU</h2>
+  <div style="display:flex;gap:15px;align-items:center;">
+    <button class="nav-btn" onclick="window.location.href='index.html'">Home</button>
+    <div class="cart" onclick="window.location.href='cart.html'">
+      🛒 <span id="cart-count">0</span>
+    </div>
+  </div>
+</nav>
+
+<!-- CATEGORY FILTER -->
+<div style="text-align:center; padding: 20px; background: #000;">
+  <button class="nav-btn" onclick="renderMenu('all')">All</button>
+  <button class="nav-btn" onclick="renderMenu('snacks')">Snacks</button>
+  <button class="nav-btn" onclick="renderMenu('meals')">Meals</button>
+  <button class="nav-btn" onclick="renderMenu('drinks')">Drinks</button>
+</div>
+
+<!-- MENU SECTION -->
+<div class="menu-grid" id="menu-container">
+  <!-- Dynamic items will be injected here -->
+</div>
+
+<!-- LIVE ORDER -->
+<section style="padding:80px 60px;background:#000;">
+  <h2 style="color:#ff9800;">🧾 Your Recent Orders</h2>
+  <ul id="orderFeed" style="margin-top:20px;line-height:2;">
+    <li>🕒 Loading your order history...</li>
+  </ul>
+</section>
+
+<!-- ORDER MODE -->
+<section class="order-mode">
+  <h2>🍽️ Choose Your Order Mode</h2>
+  <p>Personalized ordering experience</p>
+
+  <div class="mode-grid">
+    <div class="mode-card" onclick="setOrderMode('Dine In')">
+      <h3>🍽️ Dine In</h3>
+      <p>Eat fresh at the canteen</p>
+    </div>
+
+    <div class="mode-card" onclick="setOrderMode('Take Away')">
+      <h3>🥡 Take Away</h3>
+      <p>Grab & go convenience</p>
+    </div>
+  </div>
+
+  <p id="selectedMode" style="margin-top:20px;color:#00ff99;"></p>
+</section>
+
+<script src="toast.js"></script>
+<script src="script.js"></script>
+<script>
+let allMenuItems = [];
+
+async function loadMenu() {
+  try {
+    const res = await fetch(`${API_BASE}/menu`);
+    allMenuItems = await res.json();
+    renderMenu('all');
+  } catch (err) {
+    console.error("Failed to load menu", err);
+  }
+}
+
+function renderMenu(category) {
+  const container = document.getElementById("menu-container");
+  container.innerHTML = "";
+
+  const filtered = category === 'all' 
+    ? allMenuItems 
+    : allMenuItems.filter(item => item.category === category);
+
+  filtered.forEach(item => {
+    const card = document.createElement("div");
+    card.className = "menu-card";
+    card.innerHTML = `
+      <img src="${item.image_url}">
+      <h3>${item.name}</h3>
+      <span>₹${item.price}</span>
+      <button onclick="addToCart('${item.name}', ${item.price}, ${item.id})">Add to Cart</button>
+    `;
+    container.appendChild(card);
+  });
+}
+
+function setOrderMode(mode) {
+  sessionStorage.setItem("orderMode", mode);
+  document.getElementById("selectedMode").innerText = "Selected Mode: " + mode;
+  if(mode === 'Dine In') window.location.href = 'dinein.html';
+  if(mode === 'Take Away') window.location.href = 'takeaway.html';
+}
+
+async function loadMyOrders() {
+  const feed = document.getElementById("orderFeed");
+  if (!sessionStorage.getItem("token")) {
+    feed.innerHTML = "<li>Please login to see your orders</li>";
+    return;
+  }
+
+  try {
+    const res = await fetch(`${API_BASE}/orders/my`, {
+      headers: getAuthHeader()
+    });
+    const orders = await res.json();
+    feed.innerHTML = orders.length === 0 
+      ? "<li>No orders yet</li>" 
+      : orders.map(o => {
+          let statusClass = "status-pending";
+          if(o.status === 'preparing') statusClass = "status-preparing";
+          if(o.status === 'ready') statusClass = "status-ready";
+          if(o.status === 'completed') statusClass = "status-completed";
+          if(o.status === 'cancelled') statusClass = "status-cancelled";
+
+          return `
+            <li style="display:flex; justify-content:space-between; align-items:center; padding:10px; border-bottom:1px solid rgba(255,255,255,0.1);">
+              <span>Order #<strong>${o.id}</strong> - ₹${o.total_amount}</span>
+              <span class="status-badge ${statusClass}">${o.status.toUpperCase()}</span>
+            </li>
+          `;
+        }).join("");
+  } catch (err) {
+    feed.innerHTML = "<li>Error loading orders</li>";
+  }
+}
+
+window.addEventListener("load", () => {
+  loadMenu();
+  loadMyOrders();
+  // Auto-refresh orders every 30 seconds
+  setInterval(loadMyOrders, 30000);
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Login | Smart Canteen</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<section class="login-hero">
+  <div class="overlay"></div>
+
+  <div class="login-hero-content">
+
+    <!-- LEFT TEXT SIDE -->
+    <div class="login-text">
+      <h1>Smart Canteen System</h1>
+      <p>Fast • Cashless • Intelligent Ordering Experience</p>
+    </div>
+
+    <!-- RIGHT LOGIN CARD -->
+    <div class="hero-login">
+
+      <h2>Welcome Back 👋</h2>
+      <p class="login-sub">Login to continue</p>
+
+      <select id="role">
+        <option value="student">Student Login</option>
+        <option value="admin">Admin Login</option>
+      </select>
+
+      <input type="text" id="username" placeholder="Username">
+      <input type="password" id="password" placeholder="Password">
+
+      <button onclick="handleLogin()">Login</button>
+
+      <p style="margin-top:15px;">
+        Don't have account?
+        <a href="register.html" style="color:#ff9800;">Register</a>
+      </p>
+
+    </div>
+
+  </div>
+</section>
+
+<script src="script.js"></script>
+
+</body>
+</html>

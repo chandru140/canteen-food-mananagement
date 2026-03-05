@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Antigravity | Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body style="display: flex;">
+    <div class="aurora-bg"></div>
+
+    <!-- SIDEBAR -->
+    <aside class="glass" style="width: 280px; height: 100vh; position: sticky; top: 0; padding: 40px; display: flex; flex-direction: column; border-radius: 0; border-left: none;">
+        <h2 style="color: var(--accent-electric); margin-bottom: 40px; letter-spacing: 2px;">ANTIGRAVITY</h2>
+        
+        <nav style="display: flex; flex-direction: column; gap: 20px; flex-grow: 1;">
+            <button class="btn-ghost" style="text-align: left; background: var(--glass-bg);" onclick="switchTab('menu')">🚀 Menu</button>
+            <button class="btn-ghost" style="text-align: left;" onclick="switchTab('orders')">🧾 My Orders</button>
+        </nav>
+
+        <div class="glass" style="padding: 20px; margin-top: auto;">
+            <div id="userNameDisp" style="font-weight: 600; margin-bottom: 5px;">User</div>
+            <div style="font-size: 12px; color: var(--text-dim);">Identity Secured</div>
+            <button class="btn-ghost" style="width: 100%; margin-top: 15px; border-color: rgba(255,0,0,0.2); color: #ff4b4b;" onclick="Antigravity.auth.logout()">Terminate</button>
+        </div>
+    </aside>
+
+    <!-- CONTENT -->
+    <main style="flex-grow: 1; padding: 60px; max-width: 1200px; margin: 0 auto;">
+        
+        <!-- MENU TAB -->
+        <section id="menuSection">
+            <header style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 40px;">
+                <div>
+                    <h1 style="font-size: 32px;">Fuel Station</h1>
+                    <p style="color: var(--text-dim);">Select your galactic nourishment</p>
+                </div>
+                <div class="glass" style="display: flex; padding: 5px; gap: 5px;">
+                    <button class="btn-ghost active-tab" onclick="filterMenu('all', this)" style="padding: 8px 16px;">All</button>
+                    <button class="btn-ghost" onclick="filterMenu('meals', this)" style="padding: 8px 16px;">Meals</button>
+                    <button class="btn-ghost" onclick="filterMenu('snacks', this)" style="padding: 8px 16px;">Snacks</button>
+                    <button class="btn-ghost" onclick="filterMenu('drinks', this)" style="padding: 8px 16px;">Drinks</button>
+                    <button class="btn-ghost" onclick="filterMenu('desserts', this)" style="padding: 8px 16px;">Desserts</button>
+                </div>
+            </header>
+
+            <div id="menuGrid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 30px;">
+                <!-- Items injected here -->
+            </div>
+        </section>
+
+        <!-- ORDERS TAB -->
+        <section id="ordersSection" style="display: none;">
+            <h1 style="margin-bottom: 40px;">Order History</h1>
+            <div id="ordersFeed" style="display: flex; flex-direction: column; gap: 20px;">
+                <!-- Orders injected here -->
+            </div>
+        </section>
+    </main>
+
+    <!-- FLOATING CART -->
+    <div id="cartDrawer" class="glass" style="position: fixed; right: 40px; bottom: 40px; width: 350px; max-height: 80vh; padding: 30px; display: flex; flex-direction: column; transform: translateY(20px); opacity: 0; pointer-events: none; transition: all 0.3s ease;">
+        <h3 style="margin-bottom: 20px; display: flex; align-items: center; gap: 10px;">🛒 Your Payload <span class="cart-badge" style="background: var(--accent-neon); font-size: 12px; padding: 2px 8px; border-radius: 10px;">0</span></h3>
+        <div id="cartItems" style="flex-grow: 1; overflow-y: auto; margin-bottom: 20px; display: flex; flex-direction: column; gap: 15px;">
+            <!-- Cart items -->
+        </div>
+        <div style="border-top: 1px solid var(--glass-border); padding-top: 20px;">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                <span>Total Amount</span>
+                <span id="cartTotal" style="color: var(--accent-electric); font-weight: 700; font-size: 20px;">₹0</span>
+            </div>
+            
+            <div style="margin-bottom: 20px;">
+                <label style="display: block; font-size: 12px; color: var(--text-dim); margin-bottom: 10px;">PICKUP MODE</label>
+                <div class="glass" style="display: flex; padding: 4px; gap: 4px;">
+                    <button id="dineBtn" class="btn-ghost" style="flex: 1; font-size: 12px;" onclick="setOrderMode('Dine In')">Dine-In</button>
+                    <button id="takeBtn" class="btn-ghost" style="flex: 1; font-size: 12px;" onclick="setOrderMode('Take Away')">Take-Away</button>
+                </div>
+            </div>
+
+            <button class="btn-primary" style="width: 100%;" onclick="initiateCheckout()">Launch Order</button>
+        </div>
+    </div>
+
+    <button onclick="toggleCart()" style="position: fixed; right: 40px; bottom: 40px; width: 60px; height: 60px; border-radius: 30px; border: none; background: var(--accent-neon); box-shadow: 0 0 20px rgba(123, 47, 255, 0.5); cursor: pointer; display: flex; align-items: center; justify-content: center; z-index: 100;">
+        🛒 <span class="cart-badge" style="position: absolute; top: -5px; right: -5px; background: white; color: black; font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 10px;">0</span>
+    </button>
+
+    <script src="toast.js"></script>
+    <script src="app.js"></script>
+    <script>
+        let orderMode = 'Dine In';
+
+        window.onload = async () => {
+            if (!sessionStorage.getItem('token')) window.location.href = 'index.html';
+            document.getElementById('userNameDisp').innerText = sessionStorage.getItem('userName');
+            setOrderMode('Dine In');
+            await loadMenu();
+            Antigravity.ui.renderCartCount();
+        };
+
+        async function loadMenu() {
+            const menu = await Antigravity.data.fetchMenu();
+            renderMenu('all');
+        }
+
+        function renderMenu(cat) {
+            const grid = document.getElementById('menuGrid');
+            grid.innerHTML = '';
+            const filtered = cat === 'all' ? Antigravity.state.menu : Antigravity.state.menu.filter(i => i.category === cat);
+            
+            filtered.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'glass glass-hover';
+                card.style.padding = '20px';
+                card.innerHTML = `
+                    <div style="height: 180px; width:100%; border-radius: 12px; background: url('${item.image_url}') center/cover; margin-bottom: 20px;"></div>
+                    <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px;">
+                        <h3 style="font-size: 18px;">${item.name}</h3>
+                        <span style="color: var(--accent-electric); font-weight: 600;">₹${item.price}</span>
+                    </div>
+                    <p style="color: var(--text-dim); font-size: 13px; line-height: 1.5; height: 40px; overflow: hidden; margin-bottom: 15px;">${item.description || 'No description available in this sector.'}</p>
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <div style="color: #ff9800; font-size: 14px;">★ ${item.rating || '4.5'}</div>
+                        <div style="display: flex; align-items: center; gap: 10px;">
+                            <div class="glass" style="display: flex; align-items: center; padding: 2px;">
+                                <button class="btn-ghost" onclick="updateQtyOnCard(${item.id}, -1)" style="padding: 4px 8px; font-size: 12px; border:none;">-</button>
+                                <span id="qty-${item.id}" style="font-size: 12px; width: 20px; text-align: center;">1</span>
+                                <button class="btn-ghost" onclick="updateQtyOnCard(${item.id}, 1)" style="padding: 4px 8px; font-size: 12px; border:none;">+</button>
+                            </div>
+                            <button class="btn-primary" onclick='addToCartWithQty(${JSON.stringify(item)})' style="padding: 8px 16px; font-size: 10px;">Add</button>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function filterMenu(cat, btn) {
+            document.querySelectorAll('.btn-ghost').forEach(b => b.classList.remove('active-tab'));
+            btn.classList.add('active-tab');
+            renderMenu(cat);
+        }
+
+        function switchTab(tab) {
+            document.getElementById('menuSection').style.display = tab === 'menu' ? 'block' : 'none';
+            document.getElementById('ordersSection').style.display = tab === 'orders' ? 'block' : 'none';
+            if(tab === 'orders') renderOrders();
+        }
+
+        async function renderOrders() {
+            const feed = document.getElementById('ordersFeed');
+            feed.innerHTML = '<div class="glass" style="padding: 20px;">Synchronizing with satellite...</div>';
+            const orders = await Antigravity.data.fetchOrders();
+            feed.innerHTML = orders.length === 0 ? '<div class="glass" style="padding: 20px;">No missions logged.</div>' : 
+                orders.map(o => `
+                    <div class="glass" style="padding: 20px; display: flex; justify-content: space-between; align-items: center;">
+                        <div>
+                            <div style="font-size: 12px; color: var(--text-dim); margin-bottom: 5px;">MISSION #${o.id}</div>
+                            <div style="font-size: 18px; font-weight: 600;">$${o.total_amount} <span style="font-size: 12px; font-weight: 400; color:var(--text-dim); margin-left: 10px;">${o.order_mode}</span></div>
+                        </div>
+                        <div style="text-align: right;">
+                             <div class="status-badge status-${o.status}" style="font-size: 10px; padding: 4px 12px; border-radius: 20px;">${o.status.toUpperCase()}</div>
+                             <div style="font-size: 11px; margin-top: 8px; color: var(--text-dim);">${new Date(o.created_at).toLocaleDateString()}</div>
+                        </div>
+                    </div>
+                `).join('');
+        }
+
+        function toggleCart() {
+            const drawer = document.getElementById('cartDrawer');
+            const isActive = drawer.style.opacity === '1';
+            drawer.style.opacity = isActive ? '0' : '1';
+            drawer.style.pointerEvents = isActive ? 'none' : 'all';
+            drawer.style.transform = isActive ? 'translateY(20px)' : 'translateY(0)';
+            if(!isActive) updateCartUI();
+        }
+
+        function updateCartUI() {
+            const list = document.getElementById('cartItems');
+            list.innerHTML = Antigravity.state.cart.length === 0 ? '<p style="color: var(--text-dim); text-align: center;">Empty payload.</p>' : 
+                Antigravity.state.cart.map(item => `
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                        <div>
+                            <div style="font-size: 14px;">${item.name}</div>
+                            <div style="font-size: 12px; color: var(--accent-electric);">₹${item.price} × ${item.quantity}</div>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 8px;">
+                            <div class="glass" style="display: flex; align-items: center; padding: 2px;">
+                                <button class="btn-ghost" onclick="updateCartItemQty(${item.id}, -1)" style="padding: 2px 6px; font-size: 10px; border:none;">-</button>
+                                <button class="btn-ghost" onclick="updateCartItemQty(${item.id}, 1)" style="padding: 2px 6px; font-size: 10px; border:none;">+</button>
+                            </div>
+                            <button class="btn-ghost" onclick="Antigravity.cart.remove(${item.id}); updateCartUI();" style="padding: 5px 10px; font-size: 10px; color: #ff4b4b;">X</button>
+                        </div>
+                    </div>
+                `).join('');
+            
+            const total = Antigravity.state.cart.reduce((acc, i) => acc + (i.price * i.quantity), 0);
+            document.getElementById('cartTotal').innerText = `₹${total}`;
+            Antigravity.ui.renderCartCount();
+        }
+
+        function setOrderMode(mode) {
+            orderMode = mode;
+            document.getElementById('dineBtn').style.background = mode === 'Dine In' ? 'var(--accent-neon)' : 'transparent';
+            document.getElementById('takeBtn').style.background = mode === 'Take Away' ? 'var(--accent-neon)' : 'transparent';
+        }
+
+        function updateQtyOnCard(id, delta) {
+            const el = document.getElementById(`qty-${id}`);
+            let val = parseInt(el.innerText) + delta;
+            if(val < 1) val = 1;
+            el.innerText = val;
+        }
+
+        function addToCartWithQty(item) {
+            const qty = parseInt(document.getElementById(`qty-${item.id}`).innerText);
+            for(let i=0; i<qty; i++) Antigravity.cart.add(item);
+            updateCartUI();
+            document.getElementById(`qty-${item.id}`).innerText = "1";
+        }
+
+        function updateCartItemQty(id, delta) {
+            const item = Antigravity.state.cart.find(i => i.id === id);
+            if(item) {
+                if(delta === 1) Antigravity.cart.add(item);
+                else {
+                    item.quantity -= 1;
+                    if(item.quantity <= 0) Antigravity.cart.remove(id);
+                    sessionStorage.setItem('cart', JSON.stringify(Antigravity.state.cart));
+                }
+                updateCartUI();
+            }
+        }
+
+        async function initiateCheckout() {
+            if(Antigravity.state.cart.length === 0) return showToast("Cart is empty", "error");
+            
+            const payload = {
+                cart: Antigravity.state.cart,
+                order_mode: orderMode,
+                total: Antigravity.state.cart.reduce((acc, i) => acc + (i.price * i.quantity), 0),
+                table_no: "AUTO-1",
+                pickup_token: "T-" + Math.floor(Math.random() * 999)
+            };
+
+            try {
+                const res = await fetch('/api/orders', {
+                    method: 'POST',
+                    headers: Antigravity.auth.getHeaders(),
+                    body: JSON.stringify(payload)
+                });
+                if(!res.ok) throw new Error("Launch failed");
+                showToast("Mission Successful! Intercepting payload.", "success");
+                Antigravity.cart.clear();
+                toggleCart();
+                switchTab('orders');
+            } catch (err) {
+                showToast(err.message, "error");
+            }
+        }
+    </script>
+</body>
+</html>

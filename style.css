@@ -1,0 +1,528 @@
+/* ================= GLOBAL ================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  background: #000;
+  color: #fff;
+  overflow-x: hidden;
+}
+
+/* ================= HERO ================= */
+.hero {
+  height: 100vh;
+  background: url('https://images.unsplash.com/photo-1600891964599-f61ba0e24092?w=1600&auto=format&fit=crop') center/cover no-repeat;
+  position: relative;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, rgba(0,0,0,0.9), rgba(0,0,0,0.4));
+  pointer-events: none;
+}
+
+nav {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 25px 60px;
+}
+
+nav h2 {
+  font-size: 28px;
+  letter-spacing: 2px;
+}
+
+.nav-btn {
+  padding: 10px 25px;
+  border: none;
+  background: #ff9800;
+  color: #000;
+  font-weight: bold;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.nav-btn:hover {
+  transform: scale(1.05);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  height: calc(100vh - 100px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-left: 60px;
+}
+
+.hero-content h1 {
+  font-size: 60px;
+  line-height: 1.2;
+}
+
+.hero-content span {
+  color: #ff9800;
+}
+
+.hero-content p {
+  margin: 20px 0;
+  font-size: 18px;
+  opacity: 0.8;
+}
+
+/* ================= BUTTONS ================= */
+.btn {
+  padding: 14px 35px;
+  margin-right: 15px;
+  border-radius: 40px;
+  font-size: 16px;
+  cursor: pointer;
+  border: none;
+  transition: 0.3s;
+}
+
+.primary {
+  background: #ff9800;
+  color: #000;
+}
+
+.secondary {
+  background: transparent;
+  border: 2px solid #ff9800;
+  color: #ff9800;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+}
+
+button:active {
+  transform: scale(0.95);
+}
+
+/* ================= UNIQUE MENU SECTION ================= */
+.menu-preview {
+  padding: 120px 60px;
+  text-align: center;
+  position: relative;
+  background: url("https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1600&auto=format&fit=crop") center/cover no-repeat;
+}
+
+.menu-preview::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.85);
+  z-index: 0;
+}
+
+.menu-preview > * {
+  position: relative;
+  z-index: 2;
+}
+
+.menu-preview h2 {
+  font-size: 48px;
+  color: #ff9800;
+  margin-bottom: 10px;
+}
+
+#searchBar {
+  width: 320px;
+  padding: 14px 25px;
+  border-radius: 50px;
+  border: none;
+  background: rgba(255,255,255,0.1);
+  color: white;
+  margin-bottom: 40px;
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 40px;
+  margin-top: 40px;
+}
+
+.menu-card {
+  background: rgba(20,20,20,0.8);
+  backdrop-filter: blur(15px);
+  border-radius: 25px;
+  overflow: hidden;
+  transition: 0.4s ease;
+  border: 1px solid rgba(255,152,0,0.15);
+  transform-style: preserve-3d;
+}
+
+.menu-card:hover {
+  transform: translateY(-15px) scale(1.03);
+  box-shadow: 0 25px 60px rgba(255,152,0,0.4);
+}
+
+.menu-card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+}
+
+.menu-card h3 {
+  margin-top: 20px;
+  font-size: 22px;
+}
+
+.menu-card span {
+  display: block;
+  margin: 10px 0;
+  color: #ff9800;
+  font-weight: bold;
+  font-size: 18px;
+}
+
+.menu-card button {
+  margin-bottom: 25px;
+  padding: 10px 25px;
+  border-radius: 30px;
+  border: none;
+  background: #ff9800;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* ================= LOGIN ================= */
+.login-hero {
+  height: 100vh;
+  background: url('https://images.unsplash.com/photo-1555992336-03a23c7b20ee?w=1600&auto=format&fit=crop') center/cover no-repeat;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.login-hero-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  gap: 80px;
+  width: 90%;
+  max-width: 1200px;
+}
+
+.hero-login {
+  padding: 45px;
+  border-radius: 25px;
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(30px);
+  border: 1px solid rgba(255, 152, 0, 0.25);
+  box-shadow: 0 0 60px rgba(255, 152, 0, 0.25);
+}
+
+/* ================= ADMIN ================= */
+.admin-hero {
+  height: 100vh;
+  background: url('https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=1600&auto=format&fit=crop') center/cover no-repeat;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.admin-container {
+  background: rgba(0,0,0,0.9);
+  padding: 40px;
+  border-radius: 20px;
+  width: 90%;
+  max-width: 1000px;
+  z-index: 2;
+}
+
+/* ================= CART ================= */
+.cart-hero {
+  min-height: 100vh;
+  background: url("https://images.unsplash.com/photo-1499028344343-cd173ffc68a9?w=1600&auto=format&fit=crop") center/cover no-repeat;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+.cart-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.55);
+}
+
+.cart-container {
+  position: relative;
+  z-index: 2;
+  background: rgba(0,0,0,0.75);
+  backdrop-filter: blur(25px);
+  padding: 60px;
+  border-radius: 25px;
+  width: 90%;
+  max-width: 600px;
+  text-align: center;
+  box-shadow: 0 0 60px rgba(255,152,0,0.35);
+}
+
+/* ================= RATING ================= */
+.rating {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.rating span {
+  font-size: 26px;
+  color: #444;
+  transition: 0.2s;
+}
+
+.rating span.active {
+  color: #ff9800;
+  text-shadow: 0 0 10px rgba(255,152,0,0.6);
+}
+
+/* ================= FLOATING LIGHT ================= */
+body::before {
+  content: "";
+  position: fixed;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(255,152,0,0.3), transparent);
+  top: 20%;
+  left: 10%;
+  filter: blur(120px);
+  animation: float 8s infinite alternate;
+  z-index: -1;
+}
+
+@keyframes float {
+  from { transform: translateY(0px); }
+  to { transform: translateY(50px); }
+}
+/* ===== CLEAN MODERN LOGIN LAYOUT ===== */
+
+.login-hero {
+  height: 100vh;
+  background: url('https://images.unsplash.com/photo-1555992336-03a23c7b20ee?w=1600&auto=format&fit=crop') center/cover no-repeat;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.login-hero-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 90%;
+  max-width: 1200px;
+  gap: 80px;
+}
+
+.login-text {
+  flex: 1;
+}
+
+.login-text h1 {
+  font-size: 48px;
+  font-weight: 700;
+}
+
+.login-text p {
+  margin-top: 15px;
+  font-size: 18px;
+  opacity: 0.85;
+}
+
+.hero-login {
+  width: 380px;
+  padding: 45px;
+  border-radius: 25px;
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(25px);
+  border: 1px solid rgba(255, 152, 0, 0.3);
+  box-shadow: 0 0 50px rgba(255, 152, 0, 0.3);
+  transition: 0.3s ease;
+}
+
+.hero-login:hover {
+  transform: translateY(-6px);
+}
+
+.hero-login input,
+.hero-login select {
+  width: 100%;
+  padding: 12px;
+  margin: 12px 0;
+  border-radius: 10px;
+  border: none;
+  background: rgba(255,255,255,0.1);
+  color: #fff;
+}
+
+.hero-login input::placeholder {
+  color: #ccc;
+}
+
+.hero-login button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 15px;
+  border-radius: 30px;
+  border: none;
+  background: #ff9800;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.hero-login button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 20px #ff9800;
+}
+
+/* MOBILE FIX */
+@media (max-width: 900px) {
+  .login-hero-content {
+    flex-direction: column;
+    text-align: center;
+    gap: 40px;
+  }
+
+  .hero-login {
+    width: 100%;
+    max-width: 400px;
+  }
+}
+/* ================= FIX MENU PAGE LAYOUT ================= */
+
+.menu-preview {
+  padding: 100px 60px;
+  text-align: center;
+  background: #000;
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 40px;
+  max-width: 1200px;
+  margin: 50px auto 0 auto;
+}
+
+.menu-card {
+  background: #111;
+  border-radius: 25px;
+  overflow: hidden;
+  transition: 0.3s ease;
+  border: 1px solid rgba(255,152,0,0.15);
+}
+
+.menu-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 40px rgba(255,152,0,0.3);
+}
+
+.menu-card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+}
+
+.menu-card h3 {
+  margin-top: 20px;
+  font-size: 22px;
+}
+
+.menu-card span {
+  display: block;
+  margin: 10px 0;
+  color: #ff9800;
+  font-weight: bold;
+  font-size: 18px;
+}
+
+.menu-card button {
+  margin-bottom: 25px;
+  padding: 10px 25px;
+  border-radius: 30px;
+  border: none;
+  background: #ff9800;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* ================= LIVE ORDERS FIX ================= */
+
+.live-orders {
+  padding: 80px 60px;
+  background: #000;
+  text-align: left;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.live-orders h2 {
+  color: #ff9800;
+  margin-bottom: 20px;
+}
+
+/* ================= ORDER MODE FIX ================= */
+
+.order-mode {
+  padding: 100px 60px;
+  text-align: center;
+  background: #000;
+}
+
+.mode-grid {
+  margin-top: 50px;
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+.mode-card {
+  background: #111;
+  padding: 40px;
+  border-radius: 20px;
+  width: 250px;
+  transition: 0.3s ease;
+  cursor: pointer;
+  border: 1px solid rgba(255,152,0,0.2);
+}
+
+.mode-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(255,152,0,0.3);
+}
+
+/* STATUS BADGES */
+.status-badge {
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+.status-pending { background: rgba(255,152,0,0.2); color: #ff9800; border: 1px solid #ff9800; }
+.status-preparing { background: rgba(33,150,243,0.2); color: #2196f3; border: 1px solid #2196f3; }
+.status-ready { background: rgba(76,175,80,0.2); color: #4caf50; border: 1px solid #4caf50; box-shadow: 0 0 10px #4caf50; }
+.status-completed { background: rgba(255,255,255,0.1); color: #ccc; border: 1px solid #ccc; }
+.status-cancelled { background: rgba(244,67,54,0.2); color: #f44336; border: 1px solid #f44336; }

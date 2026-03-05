@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<title>Dine In Order</title>
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+
+<section class="hero" style="background:url('https://images.unsplash.com/photo-1552566626-52f8b828add9') center/cover;">
+  
+
+<div class="overlay"></div>
+
+<div class="hero-content">
+
+<h1>🍽️ Dine In Mode</h1>
+<p>Welcome! Choose your table & relax</p>
+
+<!-- TABLE SELECTION -->
+<div style="margin-top:30px;">
+<select id="table" style="padding:12px 20px;border-radius:30px;">
+<option>Select Table</option>
+<option>Table 1</option>
+<option>Table 2</option>
+<option>Table 3</option>
+<option>Table 4</option>
+</select>
+</div>
+
+<!-- CONFIRM BUTTON -->
+<button class="btn primary" style="margin-top:25px;" onclick="confirmDineIn()">
+Confirm Table
+</button>
+
+<!-- SHOW SELECTED TABLE -->
+<p id="selectedTable" style="margin-top:20px;color:#fff;font-weight:500;"></p>
+
+</div>
+
+</section>
+
+<script>
+
+/* PREVENT OVERLAY BLOCK */
+document.addEventListener("DOMContentLoaded", function() {
+
+const overlay = document.querySelector(".overlay");
+if (overlay) overlay.style.pointerEvents = "none";
+
+// Show saved table if exists
+const savedTable = sessionStorage.getItem("table");
+if (savedTable) {
+document.getElementById("selectedTable").innerText =
+"Previously Reserved: " + savedTable;
+}
+
+});
+
+/* CONFIRM TABLE */
+function confirmDineIn() {
+
+const table = document.getElementById("table").value;
+
+if (table === "Select Table") {
+alert("Please select a table");
+return;
+}
+
+/* Save order mode + table */
+sessionStorage.setItem("orderMode", "Dine In");
+sessionStorage.setItem("table", table);
+
+alert("✔ " + table + " reserved.\nYou can now order food.");
+
+/* 🔥 IMPORTANT FIX: Go to MENU page */
+window.location.href = "menu.html";
+
+}
+
+</script>
+
+</body>
+</html>

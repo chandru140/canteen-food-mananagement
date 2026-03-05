@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Antigravity | Premium Canteen Tech</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="aurora-bg"></div>
+
+    <main style="display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; text-align: center; padding: 20px;">
+        <div class="glass" style="padding: 60px; max-width: 800px; width: 100%;">
+            <div style="font-size: 14px; color: var(--accent-electric); letter-spacing: 4px; text-transform: uppercase; margin-bottom: 20px;">Experience the Future</div>
+            <h1 style="font-size: clamp(3rem, 10vw, 5rem); margin-bottom: 10px; background: linear-gradient(135deg, #fff 0%, var(--accent-electric) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">ANTIGRAVITY</h1>
+            <p style="font-size: 18px; color: var(--text-dim); margin-bottom: 40px; max-width: 500px; margin-inline: auto;">Premium canteen management with zero-G efficiency and stellar flavor.</p>
+            
+            <div style="display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;">
+                <button class="btn-primary" onclick="openLogin('student')">Enter Dashboard</button>
+                <button class="btn-ghost" onclick="openLogin('admin')" style="padding: 12px 24px;">Admin Portal</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- LOGIN MODAL -->
+    <div id="loginModal" class="modal-overlay">
+        <div class="glass modal-content">
+            <h2 id="modalTitle" style="margin-bottom: 20px;">Login</h2>
+            <form id="loginForm" onsubmit="handleAuth(event)">
+                <div style="margin-bottom: 20px;">
+                    <label style="display: block; margin-bottom: 8px; font-size: 12px; color: var(--text-dim);">EMAIL ADDRESS</label>
+                    <input type="email" id="email" required style="width: 100%; background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); padding: 12px; border-radius: 8px; color: white;">
+                </div>
+                <div style="margin-bottom: 30px;">
+                    <label style="display: block; margin-bottom: 8px; font-size: 12px; color: var(--text-dim);">PASSWORD</label>
+                    <input type="password" id="password" required style="width: 100%; background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); padding: 12px; border-radius: 8px; color: white;">
+                </div>
+                <button type="submit" class="btn-primary" style="width: 100%;">Initialize Session</button>
+                <p id="authSwitchText" style="margin-top: 20px; font-size: 14px; cursor: pointer; color: var(--accent-electric);" onclick="toggleAuthMode()">New here? Create an ID</p>
+                <button type="button" class="btn-ghost" style="width: 100%; margin-top: 20px;" onclick="Antigravity.ui.hideModal('loginModal')">Abort</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="toast.js"></script>
+    <script src="app.js"></script>
+    <script>
+        let currentRole = 'student';
+        let isLogin = true;
+
+        function openLogin(role) {
+            currentRole = role;
+            isLogin = true;
+            document.getElementById('modalTitle').innerText = role === 'admin' ? 'Admin Access' : 'Student Login';
+            document.getElementById('authSwitchText').style.display = role === 'admin' ? 'none' : 'block';
+            Antigravity.ui.showModal('loginModal');
+        }
+
+        function toggleAuthMode() {
+            isLogin = !isLogin;
+            document.getElementById('modalTitle').innerText = isLogin ? 'Student Login' : 'Create Session';
+            document.getElementById('authSwitchText').innerText = isLogin ? 'New here? Create an ID' : 'Have an ID? Sign in';
+        }
+
+        async function handleAuth(e) {
+            e.preventDefault();
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            
+            try {
+                if (isLogin) {
+                    await Antigravity.auth.login(email, password, currentRole);
+                    showToast("Identity Verified. Entering Orbit.", "success");
+                    setTimeout(() => {
+                        window.location.href = currentRole === 'admin' ? 'admin.html' : 'app.html';
+                    }, 1500);
+                } else {
+                    // Quick register mock/impl
+                    const res = await fetch('/api/auth/register', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ name: email.split('@')[0], email, password })
+                    });
+                    if (!res.ok) throw new Error("Registration failed");
+                    showToast("Account Created. Please Login.", "success");
+                    toggleAuthMode();
+                }
+            } catch (err) {
+                showToast(err.message, "error");
+            }
+        }
+    </script>
+</body>
+</html>
